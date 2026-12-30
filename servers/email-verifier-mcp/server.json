@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.suvashin/email-verifier-mcp",
+  "title": "Email Verifier, Catch-All & B2B Work-Email Finder",
+  "description": "Verify emails via Port-443/SMTP, detect catch-all domains, and find B2B corporate work emails.",
+  "version": "1.2.0",
+  "websiteUrl": "https://apify.com/lightbreak/email-verifier-work-finder-api",
+  "repository": {
+    "url": "https://github.com/suvashin/lightbreak-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/email-verifier-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://lightbreak--email-verifier-work-finder-api.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <YOUR_APIFY_TOKEN> (free $5/mo trial credits at https://console.apify.com)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

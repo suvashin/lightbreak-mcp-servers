@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.suvashin/ats-jobs-mcp",
+  "title": "Career Site & Direct-ATS Jobs Feed (5 ATS Platforms)",
+  "description": "Fetch real-time jobs & salaries from Greenhouse, Lever, Ashby, SmartRecruiters & Workday feeds.",
+  "version": "1.0.2",
+  "websiteUrl": "https://apify.com/lightbreak/career-site-ats-jobs-api",
+  "repository": {
+    "url": "https://github.com/suvashin/lightbreak-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/ats-jobs-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://lightbreak--career-site-ats-jobs-api.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <YOUR_APIFY_TOKEN> (free $5/mo trial credits at https://console.apify.com)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+name: Publish Remote Servers to Official MCP Registry
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publish-mcp-registry:
+    name: Validate & Publish 4 Remote MCP Servers via GitHub OIDC
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.61
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate server.json length & schema invariants
+        run: |
+          python3 - <<'PY'
+          import glob, json
+          files = sorted(glob.glob("servers/*/server.json"))
+          assert len(files) == 4, f"Expected 4 server.json files, found {len(files)}"
+          for path in files:
+              d = json.load(open(path, encoding="utf-8"))
+              assert len(d["description"]) <= 100, f"{path}: description > 100 chars ({len(d['description'])})"
+              assert len(d.get("title", "")) <= 100, f"{path}: title > 100 chars"
+              assert d["name"].startswith("io.github.suvashin/"), f"{path}: bad namespace {d['name']}"
+              assert d["remotes"][0]["type"] == "streamable-http"
+              print(f"[VALID] {d['name']} v{d['version']} ({len(d['description'])} chars)")
+          PY
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3.7.0
+
+      - name: Download & verify official mcp-publisher CLI
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          chmod +x mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Authenticate to Official MCP Registry via GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish all 4 remote Streamable HTTP MCP servers
+        run: |
+          set -euo pipefail
+          ROOT_DIR="$(pwd)"
+          for dir in servers/*; do
+            echo "=== Publishing $dir ==="
+            (cd "$dir" && "$ROOT_DIR/mcp-publisher" publish)
+          done

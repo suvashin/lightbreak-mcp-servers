@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.suvashin/keyword-intent-mcp",
+  "title": "5-Engine Keyword Autocomplete, Relevance & Buyer Intent",
+  "description": "Expand keywords & buyer intent across Google, YouTube, Shopping, Amazon & DuckDuckGo.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/lightbreak/keyword-autocomplete-intent-api",
+  "repository": {
+    "url": "https://github.com/suvashin/lightbreak-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/keyword-intent-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://lightbreak--keyword-autocomplete-intent-api.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <YOUR_APIFY_TOKEN> (free $5/mo trial credits at https://console.apify.com)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.suvashin/app-store-play-reviews-mcp",
+  "title": "App Store & Google Play Reviews, Signals & App Intel",
+  "description": "Fetch iOS & Google Play reviews, bug/churn signals, exact Play installs & publisher contacts.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/lightbreak/app-store-google-play-reviews-api",
+  "repository": {
+    "url": "https://github.com/suvashin/lightbreak-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/app-store-play-reviews-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://lightbreak--app-store-google-play-reviews-api.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <YOUR_APIFY_TOKEN> (free $5/mo trial credits at https://console.apify.com)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
